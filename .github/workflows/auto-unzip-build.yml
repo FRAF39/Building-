@@ -1,108 +1,56 @@
-name: Auto Unzip and Build APK
+name: 1 - Unzip Archive
 
 on:
-  push:
-    paths:
-      - '**.zip'
   workflow_dispatch:
+    inputs:
+      zip_path:
+        description: 'Zip file path in this repo, e.g. archives/PRN_CODEX_source.zip'
+        required: true
+        type: string
+      dest_dir:
+        description: 'Folder to extract into (will be replaced), e.g. extracted'
+        required: true
+        default: 'extracted'
+        type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  process:
+  unzip:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Find zip files to process
-        id: find
+      - name: Extract zip
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
+          ZIP_PATH: ${{ inputs.zip_path }}
+          DEST_DIR: ${{ inputs.dest_dir }}
         run: |
-          mkdir -p work output
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            find . -path ./.git -prune -o -name '*.zip' -type f -print | sed 's|^\./||' > work/zips.txt
-          else
-            git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- '*.zip' > work/zips.txt || true
+          case "$DEST_DIR" in
+            ""|"."|"/"|".git"|".github") echo "Unsafe dest_dir: '$DEST_DIR'"; exit 1 ;;
+          esac
+          if [ ! -f "$ZIP_PATH" ]; then
+            echo "Zip not found: $ZIP_PATH"
+            exit 1
           fi
-          COUNT=$(grep -c . work/zips.txt || true)
-          echo "Zip files to process: $COUNT"
-          cat work/zips.txt
-          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          rm -rf "$DEST_DIR"
+          mkdir -p "$DEST_DIR"
+          unzip -q "$ZIP_PATH" -d "$DEST_DIR"
+          echo "Extracted $(find "$DEST_DIR" -type f | wc -l) files into $DEST_DIR"
 
-      - name: Set up JDK 17
-        if: steps.find.outputs.count != '0'
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK
-        if: steps.find.outputs.count != '0'
-        uses: android-actions/setup-android@v3
-
-      - name: Unzip and build each archive
-        if: steps.find.outputs.count != '0'
+      - name: Commit extracted files
+        env:
+          ZIP_PATH: ${{ inputs.zip_path }}
+          DEST_DIR: ${{ inputs.dest_dir }}
         run: |
-          FAILED=0
-          while IFS= read -r ZIP <&3; do
-            [ -z "$ZIP" ] && continue
-            NAME=$(basename "$ZIP" .zip)
-            DEST="work/$NAME"
-            echo "::group::Processing $ZIP"
-            rm -rf "$DEST" && mkdir -p "$DEST"
-            if ! unzip -q -o "$ZIP" -d "$DEST"; then
-              echo "::error file=$ZIP::Unzip failed"
-              FAILED=1
-              echo "::endgroup::"
-              continue
-            fi
-
-            # Keep a copy of the extracted files for the artifact
-            mkdir -p "output/$NAME/extracted"
-            cp -r "$DEST"/. "output/$NAME/extracted/"
-
-            # Is it a Gradle project? (gradlew at the top level or one folder down)
-            GRADLE=$(find "$DEST" -maxdepth 2 -name gradlew -type f | head -n 1)
-            if [ -z "$GRADLE" ]; then
-              echo "No gradlew found: extracted only, no APK."
-            else
-              PROJ=$(dirname "$GRADLE")
-              echo "Gradle project at $PROJ, building debug APK..."
-              rm -f "$PROJ/debug.keystore"
-              keytool -genkeypair -keystore "$PROJ/debug.keystore" \
-                -storepass android -keypass android \
-                -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-                -dname "CN=Android Debug,O=Android,C=US" < /dev/null
-              chmod +x "$GRADLE"
-              if (cd "$PROJ" && ./gradlew :app:assembleDebug --no-daemon < /dev/null); then
-                APK=$(find "$PROJ/app/build/outputs/apk/debug" -name '*.apk' 2>/dev/null | head -n 1)
-                if [ -n "$APK" ]; then
-                  cp "$APK" "output/$NAME/$NAME.apk"
-                  echo "APK built: output/$NAME/$NAME.apk"
-                else
-                  echo "::error::Build finished but no APK was found"
-                  FAILED=1
-                fi
-              else
-                echo "::error::Gradle build failed for $ZIP"
-                FAILED=1
-              fi
-            fi
-            echo "::endgroup::"
-          done 3< work/zips.txt
-          exit $FAILED
-
-      - name: Upload results
-        if: always() && steps.find.outputs.count != '0'
-        uses: actions/upload-artifact@v4
-        with:
-          name: unzipped-and-built
-          path: output/
-          if-no-files-found: warn
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "$DEST_DIR"
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+            exit 0
+          fi
+          git commit -m "Extract $ZIP_PATH into $DEST_DIR"
+          git push
