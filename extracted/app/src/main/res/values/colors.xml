@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_terminal_root">#0B0F17</color>
+    <color name="bg_terminal_console">#070A10</color>
+    <color name="surface_card">#111827</color>
+    <color name="border_subtle">#1F2937</color>
+    <color name="accent_cyan">#22D3EE</color>
+    <color name="accent_cyan_dark">#0891B2</color>
+    <color name="accent_emerald">#10B981</color>
+    <color name="accent_emerald_light">#34D399</color>
+    <color name="status_running_bg">#064E3B</color>
+    <color name="status_stopped_bg">#450A0A</color>
+    <color name="status_stopped_text">#F87171</color>
+    <color name="status_no_file_bg">#451A03</color>
+    <color name="status_no_file_text">#FBBF24</color>
+    <color name="danger_red">#DC2626</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_console_stdout">#E2E8F0</color>
+    <color name="text_console_stderr">#FCA5A5</color>
+</resources>

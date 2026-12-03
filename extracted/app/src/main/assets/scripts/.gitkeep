@@ -1,0 +1,3 @@
+# Placeholder so assets/scripts/ is preserved in source control and empty in compiled APKs.
+# Place app.py and any script subfolders (teams/, templates/, assets/, *.py, *.json) here
+# or inject them into assets/scripts/ via MT Manager and repack/sign the APK.

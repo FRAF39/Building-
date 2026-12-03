@@ -1,0 +1,6 @@
+{
+  "name": "PRN CODEX",
+  "description": "Native Android Python 3.11 script runner and interactive terminal console powered by Chaquopy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

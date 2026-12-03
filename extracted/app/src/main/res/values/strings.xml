@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PRN CODEX</string>
+    <string name="entry_prefix">ENTRY: %1$s</string>
+    <string name="entry_no_file">NO FILE</string>
+    <string name="entry_app_py">app.py</string>
+    <string name="status_running">RUNNING</string>
+    <string name="status_stopped">STOPPED</string>
+    <string name="status_no_file">NO FILE</string>
+    <string name="btn_start">START</string>
+    <string name="btn_stop">STOP</string>
+    <string name="btn_restart">RESTART</string>
+    <string name="btn_send">SEND</string>
+    <string name="btn_update_bangla">আপডেট করুন</string>
+    <string name="hint_enter_command">Enter command...</string>
+    <string name="prompt_symbol">$</string>
+    <string name="cd_delete_accounts">Delete accounts.json from internal storage</string>
+    <string name="update_banner_format">New compatible update ready: %1$s</string>
+    <string name="cd_floating_bubble">Floating console bubble</string>
+    <string name="cd_close_floating">Close floating console</string>
+    <string name="btn_enable_floating_window">Enable Floating Window</string>
+    <string name="btn_floating_window_on">Floating Window: ON</string>
+    <string name="btn_floating_window_off">Floating Window: OFF</string>
+    <string name="floating_power_on">ON</string>
+    <string name="floating_power_off">OFF</string>
+    <string name="floating_bubble_symbol">&gt;_</string>
+    <string name="floating_empty_logs">Waiting for console output...</string>
+    <string name="floating_notif_channel_name">PRN CODEX Floating Terminal</string>
+    <string name="floating_notif_title">PRN CODEX Floating Window</string>
+    <string name="floating_notif_text">Floating console overlay is active</string>
+</resources>

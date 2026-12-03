@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floatingPanelRoot"
+    android:layout_width="320dp"
+    android:layout_height="300dp"
+    android:background="@drawable/bg_floating_panel"
+    android:elevation="14dp"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Draggable Popup Header with Status & ON/OFF Toggle -->
+    <LinearLayout
+        android:id="@+id/floatingPanelHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvFloatingTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="@string/app_name"
+            android:textColor="@color/text_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvFloatingStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_badge_stopped"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="3dp"
+            android:text="@string/status_stopped"
+            android:textColor="@color/status_stopped_text"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnFloatingPowerToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_btn_stop"
+            android:fontFamily="monospace"
+            android:minWidth="52dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="10dp"
+            android:stateListAnimator="@null"
+            android:text="@string/floating_power_off"
+            android:textColor="@color/status_stopped_text"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnCloseFloatingPanel"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_btn_restart"
+            android:clickable="true"
+            android:contentDescription="@string/cd_close_floating"
+            android:focusable="true"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/accent_cyan"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Live Console Logs Inside Floating Popup -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_console_box">
+
+        <ScrollView
+            android:id="@+id/scrollFloatingLogs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:padding="8dp">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <TextView
+                    android:id="@+id/tvFloatingLogs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="0dp"
+                    android:lineSpacingMultiplier="1.06"
+                    android:text="@string/floating_empty_logs"
+                    android:textColor="@color/text_console_stdout"
+                    android:textSize="11sp"
+                    android:typeface="monospace" />
+            </HorizontalScrollView>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- Command Input + Send Bar Inside Floating Popup -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etFloatingCommand"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_field"
+            android:fontFamily="monospace"
+            android:hint="@string/hint_enter_command"
+            android:imeOptions="actionSend"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions"
+            android:maxLines="1"
+            android:paddingHorizontal="10dp"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="11.5sp" />
+
+        <Button
+            android:id="@+id/btnFloatingSend"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_btn_send"
+            android:fontFamily="monospace"
+            android:minWidth="58dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="12dp"
+            android:stateListAnimator="@null"
+            android:text="@string/btn_send"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

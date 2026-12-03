@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floatingBubbleRoot"
+    android:layout_width="52dp"
+    android:layout_height="52dp"
+    android:background="@drawable/bg_floating_bubble_stopped"
+    android:clickable="true"
+    android:contentDescription="@string/cd_floating_bubble"
+    android:elevation="10dp"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/tvFloatingBubbleSymbol"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="monospace"
+        android:includeFontPadding="false"
+        android:text="@string/floating_bubble_symbol"
+        android:textColor="@color/accent_cyan"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+</FrameLayout>
